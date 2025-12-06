@@ -1,0 +1,4 @@
+export namespace CACHE {
+  export const STORAGE_DRIVER = 'CACHE_STORAGE_DRIVER';
+  export const BACKMAP_STORAGE_DRIVER = 'CACHE_BACKMAP_STORAGE_DRIVER';
+}

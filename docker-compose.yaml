@@ -1,0 +1,43 @@
+version: '3.9'
+
+services:
+  blog-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ./:/app
+    ports:
+      - 3000:3000
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - blog-app-network
+
+  postgres:
+    image: postgres:16
+    container_name: blog-postgres
+    volumes:
+      - .data/postgres:/var/lib/postgresql/data
+    networks:
+      - blog-app-network
+    ports:
+      - 5432:5432
+    environment:
+      POSTGRES_USER: blog
+      POSTGRES_PASSWORD: blog1234
+      POSTGRES_DB: blog
+      PGDATA: /var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    container_name: blog-redis
+    ports:
+      - 6379:6379
+    networks:
+      - blog-app-network
+
+networks:
+  blog-app-network:
+    driver: bridge
